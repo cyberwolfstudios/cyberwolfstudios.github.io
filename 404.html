@@ -2,26 +2,29 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Redirecting...</title>
+  <title>Redirecting to EZCalc...</title>
   <script>
     (function() {
-      var currentPath = window.location.pathname;
-      var lowerPath = currentPath.toLowerCase();
-
-      // If the URL has uppercase letters, redirect to the lowercase version
-      if (currentPath !== lowerPath) {
-        window.location.replace(
-          window.location.origin + 
-          lowerPath + 
-          window.location.search + 
-          window.location.hash
-        );
+      var segments = window.location.pathname.split('/');
+      
+      // If someone types /ezcalc, /EzCalc, /EZCALC, etc.
+      if (segments[1] && segments[1].toLowerCase() === 'ezcalc') {
+        segments[1] = 'EZCalc'; // Force exact match for cyberwolfstudios.github.io/EZCalc/
+        
+        var targetPath = segments.join('/');
+        if (window.location.pathname !== targetPath) {
+          window.location.replace(
+            window.location.origin + 
+            targetPath + 
+            window.location.search + 
+            window.location.hash
+          );
+        }
       }
     })();
   </script>
 </head>
 <body>
-  <h1>404 - Page Not Found</h1>
-  <p>The page you are looking for doesn't exist.</p>
+  <p>Redirecting to <a href="https://github.io">EZCalc</a>...</p>
 </body>
 </html>
