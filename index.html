@@ -1,10 +1,355 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Cyberwolfstudios</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberwolf | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0c0e14;
+      --surface-hover: #121622;
+      --border: #1e2436;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle blue glow from the top */
+    .top-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 420px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(59, 130, 246, 0.06) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero / About Section */
+    .hero {
+      padding: 84px 0 64px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .description-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      max-width: 680px;
+    }
+
+    .description-box p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Skills Pills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .skill-pill {
+      font-size: 0.85rem;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      padding: 48px 0 96px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .project-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .project-btn:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 10px 28px -10px rgba(59, 130, 246, 0.25);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .arrow {
+      color: #60a5fa;
+      font-size: 1.1rem;
+      transition: transform 0.18s ease;
+    }
+
+    .project-btn:hover .arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .project-tag {
+      font-size: 0.78rem;
+      color: #60a5fa;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
-  <h1>Cyberwolfstudios</h1>
+  <div class="top-glow"></div>
+
+  <div class="container">
+    <header>
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        Cyberwolf
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="hero">
+        <span class="badge">Web Developer</span>
+        <h1>Hi, I'm Cyberwolf.</h1>
+
+        <!-- DESCRIPTION INSIDE THE <p> TAG BELOW -->
+        <div class="description-box">
+          <p id="bio-text">
+            I build interactive web applications, tools, and browser games using HTML, JavaScript, and Supabase. Check out my projects below.
+          </p>
+        </div>
+
+        <div class="skills">
+          <span class="skill-pill">HTML5</span>
+          <span class="skill-pill">CSS3</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Supabase</span>
+        </div>
+      </section>
+
+      <section id="projects" class="projects-section">
+        <div class="section-header">
+          <h2>Projects</h2>
+          <p>Select a project below to launch it.</p>
+        </div>
+
+        <!-- Project buttons are rendered automatically from the <script> below -->
+        <div id="projects-grid" class="projects-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Cyberwolf</p>
+    </footer>
+  </div>
+
+  <script>
+    //projects:
+    const projects = [
+      {
+        title: "EZCalc",
+        description: "A multi-purpose calculator web app and some other cool stuff :) ;).",
+        tag: "HTML • JS • Supabase",
+        url: "https://cyberwolfstudios.github.io/EZCalc"
+      },
+      {
+        title: "Work in progress",
+        description: "Click to view this project. .",
+        tag: "HTML • JS",
+        url: "#project-2"
+      },
+      {
+        title: "Project Three",
+        description: "Click to view this project. Update the title and link whenever you're ready.",
+        tag: "Web App",
+        url: "#project-3"
+      }
+    ];
+
+    // 2. Automatically builds the clickable project buttons
+    const grid = document.getElementById("projects-grid");
+
+    projects.forEach((project) => {
+      const link = document.createElement("a");
+      link.className = "project-btn";
+      link.href = project.url;
+
+      // Opens external links in a new tab
+      if (project.url.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+
+      link.innerHTML = `
+        <div>
+          <div class="project-top">
+            <span class="project-title">${project.title}</span>
+            <span class="arrow">&#8599;</span>
+          </div>
+          <p class="project-desc">${project.description}</p>
+        </div>
+        <span class="project-tag">${project.tag}</span>
+      `;
+
+      grid.appendChild(link);
+    });
+
+    // Sets the current year in the footer automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
